@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Client Action Definition -->
+        <record id="action_traveloop_dashboard" model="ir.actions.client">
+            <field name="name">Traveloop Dashboard</field>
+            <field name="tag">traveloop.dashboard</field>
+        </record>
+
+        <!-- Menu Item to trigger the Client Action -->
+        <menuitem id="menu_traveloop_dashboard" 
+                  name="Dashboard" 
+                  parent="menu_traveloop_root" 
+                  action="action_traveloop_dashboard" 
+                  sequence="1"/>
+    </data>
+</odoo>

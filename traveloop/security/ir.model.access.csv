@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_traveloop_trip,traveloop.trip,model_traveloop_trip,base.group_user,1,1,1,1
+access_traveloop_city,traveloop.city,model_traveloop_city,base.group_user,1,0,0,0
+access_traveloop_city_admin,traveloop.city admin,model_traveloop_city,base.group_system,1,1,1,1
+access_traveloop_itinerary_stop,traveloop.itinerary.stop,model_traveloop_itinerary_stop,base.group_user,1,1,1,1
+access_traveloop_activity,traveloop.activity,model_traveloop_activity,base.group_user,1,1,1,1
+access_traveloop_packing_item,traveloop.packing.item,model_traveloop_packing_item,base.group_user,1,1,1,1
+access_traveloop_note,traveloop.note,model_traveloop_note,base.group_user,1,1,1,1

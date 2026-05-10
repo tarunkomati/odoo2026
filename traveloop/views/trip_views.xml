@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Trip Form View -->
+        <record id="view_traveloop_trip_form" model="ir.ui.view">
+            <field name="name">traveloop.trip.form</field>
+            <field name="model">traveloop.trip</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_generate_new_token" string="Generate Share Token" type="object" class="oe_highlight"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <field name="cover_image" widget="image" class="oe_avatar"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="E.g., Summer in Europe"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="user_id"/>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                            </group>
+                            <group>
+                                <field name="visibility"/>
+                                <field name="budget_estimated"/>
+                                <field name="budget_spent"/>
+                                <field name="share_token" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Itinerary">
+                                <field name="stop_ids">
+                                    <tree>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="city_id"/>
+                                        <field name="date_start"/>
+                                        <field name="date_end"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="city_id"/>
+                                                <field name="date_start"/>
+                                                <field name="date_end"/>
+                                            </group>
+                                            <group>
+                                                <field name="notes"/>
+                                            </group>
+                                        </group>
+                                        <field name="activity_ids">
+                                            <tree editable="bottom">
+                                                <field name="name"/>
+                                                <field name="category"/>
+                                                <field name="date"/>
+                                                <field name="cost"/>
+                                            </tree>
+                                        </field>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="Packing List">
+                                <field name="packing_item_ids">
+                                    <tree editable="bottom">
+                                        <field name="is_packed" widget="boolean_toggle"/>
+                                        <field name="name"/>
+                                        <field name="category"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Notes">
+                                <field name="note_ids">
+                                    <tree>
+                                        <field name="date"/>
+                                        <field name="name"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="date"/>
+                                        </group>
+                                        <field name="content" widget="html"/>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Trip Tree View -->
+        <record id="view_traveloop_trip_tree" model="ir.ui.view">
+            <field name="name">traveloop.trip.tree</field>
+            <field name="model">traveloop.trip</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="date_start"/>
+                    <field name="state" widget="badge"/>
+                    <field name="visibility" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action for Trips -->
+        <record id="action_traveloop_trip" model="ir.actions.act_window">
+            <field name="name">Trips</field>
+            <field name="res_model">traveloop.trip</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

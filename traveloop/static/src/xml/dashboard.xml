@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    
+    <t t-name="traveloop.Dashboard" owl="1">
+        <div class="o_traveloop_dashboard">
+            <div class="traveloop-container">
+                <div class="tl-header">
+                    <h1>Traveloop Dashboard</h1>
+                    <button class="tl-btn-primary" t-on-click="createTrip">
+                        <i class="fa fa-plus mr-2"></i> Plan New Trip
+                    </button>
+                </div>
+                
+                <!-- Stats Row -->
+                <div class="tl-grid">
+                    <div class="tl-glass-card tl-stat-card">
+                        <div class="tl-icon-wrapper">
+                            <i class="fa fa-plane"></i>
+                        </div>
+                        <div class="tl-stat-info">
+                            <h3>Total Trips</h3>
+                            <p><t t-esc="state.stats.total_trips"/></p>
+                        </div>
+                    </div>
+                    <div class="tl-glass-card tl-stat-card">
+                        <div class="tl-icon-wrapper">
+                            <i class="fa fa-map-marker"></i>
+                        </div>
+                        <div class="tl-stat-info">
+                            <h3>Cities Visited</h3>
+                            <p><t t-esc="state.stats.total_cities"/></p>
+                        </div>
+                    </div>
+                    <div class="tl-glass-card tl-stat-card">
+                        <div class="tl-icon-wrapper">
+                            <i class="fa fa-money"></i>
+                        </div>
+                        <div class="tl-stat-info">
+                            <h3>Total Spent</h3>
+                            <p>$<t t-esc="state.stats.total_spent"/></p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 style="font-weight: 700; color: #1f2937; margin-bottom: 1rem;">Your Upcoming Trips</h2>
+                
+                <!-- Trips Grid -->
+                <div class="tl-grid" t-if="state.trips.length > 0">
+                    <t t-foreach="state.trips" t-as="trip" t-key="trip.id">
+                        <div class="tl-glass-card tl-trip-card" t-on-click="() => this.openTrip(trip.id)">
+                            <div class="tl-trip-image" t-attf-style="background-image: url('/web/image/traveloop.trip/{{trip.id}}/cover_image');">
+                                <t t-if="!trip.has_image">
+                                    <div style="width:100%; height:100%; background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); opacity:0.8;"></div>
+                                </t>
+                            </div>
+                            <div class="tl-trip-content">
+                                <h3><t t-esc="trip.name"/></h3>
+                                <p><i class="fa fa-calendar mr-1"></i> <t t-esc="trip.date_start || 'Dates TBD'"/></p>
+                                <span class="tl-badge"><t t-esc="trip.state"/></span>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                
+                <div t-else="" class="tl-glass-card" style="text-align: center; padding: 3rem;">
+                    <i class="fa fa-suitcase" style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #4b5563;">No trips planned yet</h3>
+                    <p style="color: #6b7280; margin-bottom: 1.5rem;">Start your next adventure by creating a new trip.</p>
+                    <button class="tl-btn-primary" t-on-click="createTrip">Plan a Trip</button>
+                </div>
+                
+            </div>
+        </div>
+    </t>
+
+</templates>

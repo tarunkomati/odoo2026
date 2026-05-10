@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Top Menu Item -->
+        <menuitem id="menu_traveloop_root" name="Traveloop" sequence="10"/>
+
+        <!-- Premium Dashboard (Client Action defined later) -->
+        <!-- Admin Backends -->
+        <menuitem id="menu_traveloop_admin" name="Admin" parent="menu_traveloop_root" sequence="90" groups="base.group_system"/>
+        
+        <menuitem id="menu_traveloop_trips" name="Trips" parent="menu_traveloop_admin" action="action_traveloop_trip" sequence="10"/>
+        <menuitem id="menu_traveloop_cities" name="Cities" parent="menu_traveloop_admin" action="action_traveloop_city" sequence="20"/>
+        <menuitem id="menu_traveloop_activities" name="Activities" parent="menu_traveloop_admin" action="action_traveloop_activity" sequence="30"/>
+    </data>
+</odoo>

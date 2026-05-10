@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Not necessary to define here in Odoo 16/17/18 if it's in the manifest assets, but good practice if you need complex bundles -->
+    </data>
+</odoo>
